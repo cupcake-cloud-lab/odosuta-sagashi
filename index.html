@@ -490,10 +490,10 @@ footer{margin-top:28px;font-size:12px;color:var(--muted);line-height:1.8;text-al
       </div>
     </div>
     </details>
-    <p class="note">料金は公式料金表で計算しています。空き状況はBUZZ・ノアスタジオのみ、1日2回更新の情報を表示しています（その他のスタジオは公式サイトで確認してください）。</p>
+    <p class="note">料金は公式料金表で計算しています。空き状況はBUZZ・ノアスタジオ・studio worcleのみ、1日2回更新の情報を表示しています（その他のスタジオは公式サイトで確認してください）。</p>
     <details class="note-details">
       <summary>くわしい説明</summary>
-      <p class="note">料金は設定した日時・曜日区分に合わせて公式料金表で計算しています。料金「要確認」の部屋は、予算上限を指定すると表示されません。空き状況はBUZZ・ノアスタジオのみ表示していますが、変わることがあるので、予約前に公式サイトで空きと料金を最終確認してください。</p>
+      <p class="note">料金は設定した日時・曜日区分に合わせて公式料金表で計算しています。料金「要確認」の部屋は、予算上限を指定すると表示されません。空き状況はBUZZ・ノアスタジオ・studio worcleのみ表示していますが、変わることがあるので、予約前に公式サイトで空きと料金を最終確認してください。</p>
       <p class="note">数字をタップして直接入力もできます（1〜50人）</p>
       <p class="note">先生がまとめて払う場合は「割り勘しない」で合計表示になります</p>
       <p class="note">料金は、設定した利用日（平日／土日祝）と開始〜終了時刻に合わせ、各スタジオ公式サイトの料金表（2026年12月13日確認）で計算しています。複数の時間帯区分にまたがる場合は時間ごとに按分して合計します。30分単位／1時間単位・最低利用時間・深夜パックがあるスタジオは、その区分で計算します（深夜パックの時間帯を含む場合は、短時間でも深夜パック料金がかかります）。営業時間外など公式の時間帯区分の外を含む場合は「料金は目安・要確認」と表示します。料金が公式で確認できない部屋と定期制の部屋は、料金「要確認」として並び替えでは後ろに表示します。検索結果では、同じ店舗で広さ・料金・設備などの表示条件が同じ部屋を1枚にまとめ、部屋名をすべて載せます。並び替えを適用したうえで上位30件を先に表示し、「もっと見る」で30件ずつ追加表示します。広さの目安は1人あたり3〜5㎡を「ちょうどいい」、それ未満を「狭め」、それより広い場合を「広め」としています。広さは、公式サイトが全体の広さと実際に踊れるスペースを分けて案内している部屋では、全体ではなく踊れるスペースの広さで計算しています（例：Aivic池袋東口1号店は全体31㎡・踊れる広さ23㎡のため、23㎡で計算）。おすすめ順は「ちょうどいい以上」の広さの部屋を先に、料金が安い順に並べます。</p>
@@ -560,7 +560,7 @@ footer{margin-top:28px;font-size:12px;color:var(--muted);line-height:1.8;text-al
         <li>祝日は2027年分まで判定して土日祝料金で計算します。確認できなかった項目は推測で埋めず、各カードに「要確認：○○」とまとめて表示しています。</li>
         <li>各カードの「撮影」は、公式に撮影利用が明記されているかどうかです。「要確認」の部屋も撮影できる場合があるので、公式サイトで確認してください。</li>
         <li>エレベーターは、ないことが公式で確認できた部屋だけカードに「エレベーターなし」の注釈を付けています。注釈がない部屋は、エレベーターがある場合と未確認の場合があります。</li>
-        <li>空き状況はBUZZ・ノアスタジオのみ、1日2回更新の情報を表示しています（表示時点の情報で、最新の空きとは限りません）。空きと最終料金は、各スタジオの公式サイトで確認して予約してください。</li>
+        <li>空き状況はBUZZ・ノアスタジオ・studio worcleのみ、1日2回更新の情報を表示しています（表示時点の情報で、最新の空きとは限りません）。空きと最終料金は、各スタジオの公式サイトで確認して予約してください。</li>
         <li>各カードの「地図で見る」は、部屋名ではなく店舗名とエリアで地図を検索します。同名の店舗や別棟・別拠点の部屋は、行く前に公式サイトの住所と見比べてください。</li>
 
       </ul>
@@ -2161,9 +2161,9 @@ if (window.IntersectionObserver){
     syncShareFab();
   }, {threshold:.08}).observe(document.getElementById("share-box"));
 }
-/* 空き状況（BUZZ・ノアのみ、availability.json を1日2回更新） */
+/* 空き状況（BUZZ・ノア・studio worcleのみ、availability.json を1日2回更新） */
 var AVAIL = null;
-function isAvailBrand(name){ return name.indexOf("BUZZ") === 0 || name.indexOf("ノアスタジオ") === 0; }
+function isAvailBrand(name){ return name.indexOf("BUZZ") === 0 || name.indexOf("ノアスタジオ") === 0 || name.indexOf("studio worcle") === 0; }
 function availStatusFor(name){
   if (!AVAIL || !AVAIL.rooms) return "unknown";
   var per = AVAIL.rooms[name];
@@ -2335,7 +2335,7 @@ function render(keepVisible){
   document.getElementById("jump-count").textContent = list.length;
   document.getElementById("result-cond").textContent = appliedCondLabel();
   document.getElementById("availability-note").textContent = AVAIL
-    ? datetimeLabel() + "の空き状況は、BUZZ・ノアスタジオのみ表示しています（" + availUpdatedLabel() + " 時点の情報です。空き状況は変わるため、最終確認は公式サイトでお願いします）。その他のスタジオの空き状況は公式サイトで確認してください。"
+    ? datetimeLabel() + "の空き状況は、BUZZ・ノアスタジオ・studio worcleのみ表示しています（" + availUpdatedLabel() + " 時点の情報です。空き状況は変わるため、最終確認は公式サイトでお願いします）。その他のスタジオの空き状況は公式サイトで確認してください。"
     : datetimeLabel() + "の空き状況はこのサイトでは分かりません。空きと最終料金は各公式サイトで確認してください。";
   var moreWrap = document.getElementById("more-wrap");
   if (groups.length > shown.length){

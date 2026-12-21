@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""おどスタさがし公開用：BUZZ・ノアスタジオの空き状況を取得して availability.json を作る。
+"""おどスタさがし公開用：BUZZ・ノアスタジオ・studio worcleの空き状況を取得して availability.json を作る。
 
 - 対象は今後14日分（JSTの今日から13日後まで）
 - BUZZ: 店舗×日付ページ（1ページに7日分が入っている）を店舗単位で取得し、30分枠の空きを抽出
 - ノア: 公式チャートAPI（Chart/schedule、1回で月〜日の1週間分）をスタジオ単位で取得
+- worcle: 店舗ページに埋め込まれた予約JSON（id="mydata"、1ページで1か月分）を店舗×月単位で取得
 - 取得は直列・間隔を空けて低負荷に。429/403が出たブランドはその回の取得を止め、前回データを残す（迂回しない）
 - 取得できなかった部屋・日はデータに入れない＝サイト側で「未確認」扱い（空きありと断定しない）
 - 値は48文字（0:00〜23:30の30分枠）: '0'=空き / '1'=予約済み / '-'=確認できない枠。"N"は予約受付前。
@@ -409,6 +410,143 @@ def fetch_noah(dates):
     return out, status, failed
 
 
+# ---------------- studio worcle ----------------
+# 店舗ページ（https://www.studioworcle.com/<slug>/）に埋め込まれた予約JSON（id="mydata"）を読む。
+# ?q=YYMM01 でその月（1日始まり）のデータが返る。ReserveData は部屋ごとに
+# 「日ごとの文字列（カンマ区切り）」で、1文字が30分枠。先頭が StartHour（9時）始まりで
+# '1'=予約済み / '0'=空き。営業時間外（BizTimeJSON の s/e の範囲外と休業日 h）は
+# 公式の表示と同じく対象外として '-'（確認できない枠）にする。
+# 最後の文字（24:00始まり）は深夜パック（24〜30時）枠なので、翌日の0〜6時に反映する。
+# 部屋の対応は公式の部屋番号とカタログの部屋番号が一致するものだけを使う。
+WORCLE_MAP = {
+    "studio worcle新宿御苑": ("gyoen", ["101", "102", "201"]),
+    "studio worcle高田馬場": ("baba", ["201", "202", "203", "204", "401", "402", "501", "502", "601", "602", "701", "702", "801"]),
+    "studio worcle渋谷": ("shibuya", ["101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111"]),
+}
+
+
+def fetch_worcle_month(slug, year, month):
+    """1店舗1か月分の mydata を返す。失敗時は None、429/403は BrandAbort。"""
+    q = f"{year % 100:02d}{month:02d}01"
+    try:
+        html = http_get(f"https://www.studioworcle.com/{slug}/?q={q}")
+    except BrandAbort:
+        raise
+    except Exception:
+        return None
+    m = re.search(r'<script type="application/json" id="mydata">\s*(\{.*?\})\s*</script>', html, re.S)
+    if not m:
+        return None
+    try:
+        data = json.loads(m.group(1))
+    except Exception:
+        return None
+    if data.get("Year") != year or data.get("Month") != month:
+        return None
+    return data
+
+
+def worcle_biz(data):
+    biz = data.get("BizTimeJSON") or data.get("biz_time_json") or {}
+    if isinstance(biz, str):
+        try:
+            biz = json.loads(biz)
+        except Exception:
+            biz = {}
+    return biz
+
+
+def worcle_day_cells(daystr, bizinfo, start_hour):
+    """1日分の文字列を {float_time: '0'/'1'/'-'} に変換する（公式JSと同じ判定）。"""
+    s = bizinfo.get("s", 9)
+    e = bizinfo.get("e", 30)
+    h = bizinfo.get("h", False)
+    cells = {}
+    for i, ch in enumerate(daystr):
+        ft = start_hour + 0.5 * i
+        if h or ft < s or ft >= e:
+            cells[ft] = "-"
+        else:
+            cells[ft] = "1" if ch == "1" else "0"
+    return cells
+
+
+def fetch_worcle(dates):
+    """戻り値: (rooms_data, status, failed_stores)"""
+    # 前日（深夜パックの持ち越し用）から最終日までにまたがる月を集める
+    first = dates[0] - timedelta(days=1)
+    months = []
+    y, mo = first.year, first.month
+    while (y, mo) <= (dates[-1].year, dates[-1].month):
+        months.append((y, mo))
+        y, mo = (y + 1, 1) if mo == 12 else (y, mo + 1)
+    out = {}
+    failed_stores = set()
+    for prefix, (slug, room_names) in WORCLE_MAP.items():
+        month_data = {}
+        ok = True
+        for (yy, mm) in months:
+            data = fetch_worcle_month(slug, yy, mm)
+            time.sleep(DELAY)
+            if data is None:
+                ok = False
+                break
+            month_data[(yy, mm)] = data
+        if not ok:
+            failed_stores.add(prefix)
+            continue
+        # 部屋ごとに {日付文字列: cells} を組み立てる
+        per_room = {rn: {} for rn in room_names}
+        for (yy, mm), data in month_data.items():
+            start_hour = data.get("StartHour") or 9
+            biz = worcle_biz(data)
+            rd = data.get("ReserveData") or {}
+            id_by_name = {}
+            for info in data.get("room_infos") or []:
+                id_by_name[info.get("room_name")] = info.get("room_id")
+            month_top = datetime(yy, mm, 1)
+            for rn in room_names:
+                rid = id_by_name.get(rn)
+                if rid is None:
+                    continue
+                raw = None
+                for key in (f"D_{rid}", f"D_{str(rid).zfill(2)}"):
+                    if key in rd:
+                        raw = rd[key]
+                        break
+                if not raw:
+                    continue
+                for day_i, daystr in enumerate(raw.split(",")):
+                    ds = dstr(month_top + timedelta(days=day_i))
+                    bizinfo = biz.get(str(day_i + 1)) or {}
+                    per_room[rn][ds] = worcle_day_cells(daystr, bizinfo, start_hour)
+        for rn in room_names:
+            days_cells = per_room[rn]
+            per_date = {}
+            for d in dates:
+                ds = dstr(d)
+                cells = days_cells.get(ds)
+                if cells is None:
+                    continue
+                chars = ["-"] * 48
+                # 前日の深夜パック（24:00始まりの枠）を当日0〜6時に反映
+                night = (days_cells.get(dstr(d - timedelta(days=1))) or {}).get(24.0)
+                if night == "1":
+                    for idx in range(12):
+                        chars[idx] = "1"
+                elif night == "0":
+                    for idx in range(12):
+                        chars[idx] = "0"
+                for ft, c in cells.items():
+                    if ft < 24:
+                        chars[int(ft * 2)] = c
+                per_date[ds] = "".join(chars)
+            if per_date:
+                out[f"{prefix} {rn}"] = per_date
+    status = "partial" if failed_stores else "ok"
+    return out, status, failed_stores
+
+
 # ---------------- main ----------------
 
 def main():
@@ -457,6 +595,22 @@ def main():
         print(f"NOAH aborted: {e}", file=sys.stderr)
         n = keep_prev("ノアスタジオ")
         brands["noah"] = {"status": "failed", "rooms": n}
+
+    try:
+        worcle_data, worcle_status, worcle_failed = fetch_worcle(dates)
+        rooms.update(worcle_data)
+        if worcle_failed:
+            # 失敗した店舗の部屋は前回データを残す
+            for prefix in worcle_failed:
+                for rn in WORCLE_MAP[prefix][1]:
+                    full = f"{prefix} {rn}"
+                    if full not in worcle_data and full in prev_rooms:
+                        rooms[full] = prev_rooms[full]
+        brands["worcle"] = {"status": worcle_status, "rooms": len([k for k in rooms if k.startswith("studio worcle")])}
+    except BrandAbort as e:
+        print(f"WORCLE aborted: {e}", file=sys.stderr)
+        n = keep_prev("studio worcle")
+        brands["worcle"] = {"status": "failed", "rooms": n}
 
     payload = {
         "updatedAt": datetime.now(JST).isoformat(timespec="seconds"),
