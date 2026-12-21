@@ -103,19 +103,19 @@ button,select{cursor:pointer}
 
 /* search panel */
 .panel{background:var(--surface);border:2px solid var(--line);border-radius:22px;
-  box-shadow:var(--shadow);padding:12px 8px;margin-bottom:10px}
-@media(min-width:720px){.panel{padding:14px 12px}}
-.panel h2{margin:0 0 10px;font-size:16px;font-weight:900}
+  box-shadow:var(--shadow);padding:10px 8px;margin-bottom:10px}
+@media(min-width:720px){.panel{padding:12px}}
+.panel h2{margin:0 0 8px;font-size:16px;font-weight:900}
 .panel h2 .heart{color:var(--pink)}
 .row{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end}
-.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:3px}
 .stepper{display:inline-flex;align-items:center;gap:2px;background:var(--surface2);
-  border:2px solid var(--line);border-radius:999px;padding:3px}
-.stepper button{width:36px;height:36px;border:none;border-radius:50%;background:var(--surface);
+  border:2px solid var(--line);border-radius:999px;padding:2px}
+.stepper button{width:34px;height:34px;border:none;border-radius:50%;background:var(--surface);
   color:var(--pink-deep);font-size:18px;font-weight:900;line-height:1}
-.stepper .val{display:inline-flex;align-items:baseline;justify-content:center;min-width:84px;
+.stepper .val{display:inline-flex;align-items:baseline;justify-content:center;min-width:72px;
   text-align:center;font-weight:900;font-size:15px}
-.stepper .val input{width:46px;min-height:36px;border:none;background:transparent;color:var(--ink);
+.stepper .val input{width:42px;min-height:34px;border:none;background:transparent;color:var(--ink);
   text-align:center;font-weight:900;font-size:16px;padding:0 2px;border-radius:10px;
   -moz-appearance:textfield;appearance:textfield}
 .stepper .val input::-webkit-outer-spin-button,
@@ -130,15 +130,15 @@ input[type="date"],.time-select{min-height:42px;max-width:100%}
 .duration{display:inline-flex;align-items:center;gap:8px;background:var(--pink-soft);
   color:var(--pink-deep);border-radius:999px;padding:7px 13px;font-weight:900;font-size:13px;min-height:42px}
 .duration .day-kind{font-size:11.5px;background:var(--surface);border-radius:999px;padding:3px 10px}
-.datetime-error{display:none;margin:12px 0 0;background:var(--amber-bg);color:var(--amber);
+.datetime-error{display:none;margin:8px 0 0;background:var(--amber-bg);color:var(--amber);
   border-radius:12px;padding:8px 12px;font-size:12.5px;font-weight:900;line-height:1.6}
 .datetime-error.show{display:block}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:2px solid var(--line);background:var(--surface);color:var(--ink);
-  border-radius:999px;padding:6px 14px;font-weight:900;font-size:13px;min-height:38px}
+  border-radius:999px;padding:5px 13px;font-weight:900;font-size:13px;min-height:38px}
 .chip[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
-.panel .note{font-size:12px;color:var(--muted);line-height:1.6;margin:10px 0 0}
-details.adv{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}
+.panel .note{font-size:12px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+details.adv{margin-top:8px;border-top:2px dashed var(--line);padding-top:8px}
 details.adv>summary,details.note-details>summary{cursor:pointer;font-weight:900;font-size:13px;
   color:var(--pink-deep);list-style:none;display:inline-flex;align-items:center;gap:6px;
   min-height:38px;padding:4px 2px}
@@ -147,19 +147,24 @@ details.adv>summary::after,details.note-details>summary::after{content:"▾";fon
 details.adv[open]>summary::after,details.note-details[open]>summary::after{content:"▴"}
 details.note-details{margin-top:2px}
 details.note-details .note{margin-top:4px}
-.jump-btn{display:block;width:100%;margin-top:12px;border:none;border-radius:999px;
-  background:var(--pink);color:#fff;font-weight:900;font-size:15px;padding:12px 14px;min-height:48px}
+.jump-btn{display:block;width:100%;margin-top:10px;border:none;border-radius:999px;
+  background:var(--pink);color:#fff;font-weight:900;font-size:15px;padding:11px 14px;min-height:48px}
 .jump-btn:active{background:var(--pink-deep)}
 .summary{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:12px 0 8px}
 .summary .count{font-size:17px;font-weight:900}
 .summary .count b{color:var(--pink-deep)}
 .summary .cond{font-size:12.5px;color:var(--muted);font-weight:700}
-.search-main{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:720px){.search-main{grid-template-columns:auto auto 1fr;align-items:end}}
+.search-main{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end}
+.search-main .people-field{flex:0 1 auto}
+.search-main .date-field{flex:1 1 118px}
+.search-main .time-field{flex:1 1 100%}
+@media(min-width:720px){.search-main .time-field{flex:1 1 250px}}
+.time-line{display:flex;align-items:center;gap:8px}
+.time-line .time-range{flex:1 1 auto;min-width:0}
+.time-line .duration{flex:0 0 auto}
 .time-range{display:flex;align-items:center;gap:7px}
 .time-range select{flex:1 1 0;min-width:0;text-align:center}
 .time-range .tilde{font-weight:900;color:var(--muted)}
-.time-field .duration{margin-top:7px}
 .results-head{background:var(--surface);border:2px solid var(--line);border-radius:18px;
   box-shadow:var(--shadow);padding:10px;margin:12px 0 10px}
 .results-head .summary{margin:0}
@@ -290,7 +295,9 @@ body.share-fab-visible .contact-dock{
 .b-tight{background:var(--amber-bg);color:var(--amber)}
 .b-wide{background:var(--blue-bg);color:var(--blue)}
 .b-review{background:var(--pink-soft);color:var(--pink-deep)}
-.unknown-line{font-size:12px;color:var(--muted);font-weight:700;margin:0;line-height:1.55}
+.b-price-unknown{background:#ef7d1a;color:#fff}
+.price-est-note{color:var(--amber);font-weight:900}
+.unknown-detail{font-size:11.5px;color:var(--muted);font-weight:700;margin:0;line-height:1.55}
 .elevator-note{margin:0;background:var(--amber-bg);color:var(--amber);border-radius:10px;
   padding:6px 10px;font-size:12.5px;font-weight:900;line-height:1.55}
 details.card-details{border-top:2px dashed var(--line);padding-top:6px}
@@ -397,7 +404,7 @@ footer{margin-top:28px;font-size:12px;color:var(--muted);line-height:1.8;text-al
   <div class="panel" id="search-panel" aria-label="検索条件">
     <h2><span class="heart">♥</span> 条件をえらぶ</h2>
     <div class="search-main">
-      <div class="field">
+      <div class="field people-field">
         <label for="people-input">人数</label>
         <div class="stepper">
           <button type="button" id="people-minus" aria-label="人数を減らす">−</button>
@@ -405,24 +412,25 @@ footer{margin-top:28px;font-size:12px;color:var(--muted);line-height:1.8;text-al
             inputmode="numeric" pattern="[0-9]*" aria-label="人数（1〜50人、手入力できます）"><small>人</small></span>
           <button type="button" id="people-plus" aria-label="人数を増やす">＋</button>
         </div>
-        <div class="hint">数字をタップして直接入力もできます（1〜50人）</div>
       </div>
-      <div class="field">
+      <div class="field date-field">
         <label for="date-input">利用日</label>
         <input type="date" id="date-input">
       </div>
       <div class="field time-field">
         <label id="time-range-label">開始〜終了（30分単位）</label>
-        <div class="time-range" role="group" aria-labelledby="time-range-label">
-          <select id="start-input" class="time-select" aria-label="開始時刻"></select>
-          <span class="tilde" aria-hidden="true">〜</span>
-          <select id="end-input" class="time-select" aria-label="終了時刻"></select>
+        <div class="time-line">
+          <div class="time-range" role="group" aria-labelledby="time-range-label">
+            <select id="start-input" class="time-select" aria-label="開始時刻"></select>
+            <span class="tilde" aria-hidden="true">〜</span>
+            <select id="end-input" class="time-select" aria-label="終了時刻"></select>
+          </div>
+          <span class="duration" id="duration-display">2時間</span>
         </div>
-        <span class="duration" id="duration-display">2時間</span>
       </div>
     </div>
     <p class="datetime-error" id="datetime-error" role="alert"></p>
-    <div class="row" style="margin-top:12px">
+    <div class="row" style="margin-top:8px">
       <div class="field">
         <label>エリア</label>
         <div class="chips" id="area-chips">
@@ -434,14 +442,13 @@ footer{margin-top:28px;font-size:12px;color:var(--muted);line-height:1.8;text-al
         </div>
       </div>
     </div>
-    <div class="row" style="margin-top:12px">
+    <div class="row" style="margin-top:8px">
       <div class="field">
         <label>料金の分け方</label>
         <div class="chips" id="split-chips">
           <button type="button" class="chip" data-split="yes" aria-pressed="true">割り勘する</button>
           <button type="button" class="chip" data-split="no" aria-pressed="false">割り勘しない</button>
         </div>
-        <div class="hint">先生がまとめて払う場合は「割り勘しない」で合計表示になります</div>
       </div>
       <div class="field">
         <label>絞り込み</label>
@@ -478,9 +485,12 @@ footer{margin-top:28px;font-size:12px;color:var(--muted);line-height:1.8;text-al
       </div>
     </div>
     </details>
-    <p class="note">料金は設定した日時・曜日区分に合わせて公式料金表で計算しています。料金「要確認」の部屋は、予算上限を指定すると表示されません。空き状況はこのサイトでは分からないので、予約前に公式サイトで空きと料金を最終確認してください。</p>
+    <p class="note">料金は公式料金表で計算しています。空き状況は公式サイトで確認してください。</p>
     <details class="note-details">
-      <summary>料金計算の詳しい説明</summary>
+      <summary>くわしい説明</summary>
+      <p class="note">料金は設定した日時・曜日区分に合わせて公式料金表で計算しています。料金「要確認」の部屋は、予算上限を指定すると表示されません。空き状況はこのサイトでは分からないので、予約前に公式サイトで空きと料金を最終確認してください。</p>
+      <p class="note">数字をタップして直接入力もできます（1〜50人）</p>
+      <p class="note">先生がまとめて払う場合は「割り勘しない」で合計表示になります</p>
       <p class="note">料金は、設定した利用日（平日／土日祝）と開始〜終了時刻に合わせ、各スタジオ公式サイトの料金表（2026年12月13日確認）で計算しています。複数の時間帯区分にまたがる場合は時間ごとに按分して合計します。30分単位／1時間単位・最低利用時間・深夜パックがあるスタジオは、その区分で計算します（深夜パックの時間帯を含む場合は、短時間でも深夜パック料金がかかります）。営業時間外など公式の時間帯区分の外を含む場合は「料金は目安・要確認」と表示します。料金が公式で確認できない部屋と定期制の部屋は、料金「要確認」として並び替えでは後ろに表示します。検索結果では、同じ店舗で広さ・料金・設備などの表示条件が同じ部屋を1枚にまとめ、部屋名をすべて載せます。並び替えを適用したうえで上位30件を先に表示し、「もっと見る」で30件ずつ追加表示します。広さの目安は1人あたり3〜5㎡を「ちょうどいい」、それ未満を「狭め」、それより広い場合を「広め」としています。広さは、公式サイトが全体の広さと実際に踊れるスペースを分けて案内している部屋では、全体ではなく踊れるスペースの広さで計算しています（例：Aivic池袋東口1号店は全体31㎡・踊れる広さ23㎡のため、23㎡で計算）。おすすめ順は「ちょうどいい以上」の広さの部屋を先に、料金が安い順に並べます。</p>
     </details>
     <button type="button" class="jump-btn" id="jump-results">結果を見る（<span id="jump-count">358</span>室）↓</button>
@@ -2162,8 +2172,7 @@ function cardHTML(s, rooms){
   var roomList = rooms.length > 1
     ? '<p class="room-list">部屋：' + rooms.map(function(r){ return esc(roomLabel(r)); }).join("・") + '</p>' : "";
   var pc = priceCalc(s);
-  var estBadge = pc.unknown ? '<span class="badge b-tight">料金要確認</span>'
-    : pc.estimate ? '<span class="badge b-tight">料金は目安・要確認</span>' : "";
+  var estBadge = pc.unknown ? '<span class="badge b-price-unknown">料金 要確認</span>' : "";
   var periodicBadge = s.periodic ? '<span class="badge b-review">定期制・スポット可否要確認</span>' : "";
   var reviewBadge = reviewCount ? '<span class="badge b-review">クチコミ '+reviewCount+'件</span>' : "";
   var priceMainLabel = pc.unknown ? "料金"
@@ -2174,34 +2183,32 @@ function cardHTML(s, rooms){
   var priceMainHTML = pc.unknown
     ? '<div class="num unknown-price">要確認</div>'
     : '<div class="num">' + yen(priceMainNum) + "</div>";
-  var priceSub = pc.unknown ? "公式サイトで料金を確認してください"
+  var priceSub = pc.unknown ? "料金は公式で確認してください"
     : (state.split ? "合計 <b>" + yen(pc.total) + "</b><br>" : "")
-    + esc(dayKindLabel());
+    + esc(dayKindLabel())
+    + (pc.estimate ? '<br><span class="price-est-note">料金は目安・要確認</span>' : "");
   var priceBreakdown = pc.unknown
     ? "料金：" + esc(pc.note)
     : "料金内訳：" + esc(dayKindLabel()) + "：" + esc(pc.parts.join(" ＋ "))
     + (pc.note ? "<br>" + esc(pc.note) : "")
     + (pc.estimate ? "<br>営業時間外など公式区分の外を含むため目安です" : "");
-  /* 未確認の項目は並べず「要確認：○○・○○」の1行にまとめる */
+  /* 料金以外の未確認項目はカード表面に出さず、詳細の中に小さくまとめる（鏡は含めない） */
   var unknowns = [];
-  if (pc.unknown) unknowns.push("料金");
   if (s.size === null || s.size === undefined) unknowns.push("広さ");
   if (s.walk === null || s.walk === undefined) unknowns.push("駅徒歩");
-  if (isUnknownVal(s.mirror)) unknowns.push("鏡");
   if (s.shoot !== true) unknowns.push("撮影");
   if (isUnknownVal(s.floor)) unknowns.push("床");
   if (isUnknownVal(s.shoes)) unknowns.push("ヒール");
   if (isUnknownVal(s.contact)) unknowns.push("予約・問い合わせ");
   if (isUnknownVal(s.cancel)) unknowns.push("キャンセル");
-  var unknownLine = unknowns.length
-    ? '<p class="unknown-line">要確認：' + unknowns.join("・") + '</p>' : "";
+  var unknownDetail = unknowns.length
+    ? '<p class="unknown-detail">要確認：' + unknowns.join("・") + '</p>' : "";
   var sizeTxt = s.sizeLabel ? s.sizeLabel
     : (s.size === null || s.size === undefined) ? UNKNOWN : s.size + "㎡";
   var elevatorNote = s.noElevator
     ? '<p class="elevator-note">' + esc(s.noElevator) + '</p>' : "";
   var mainSpec = specRow("アクセス", walkTxt)
     + specRow("広さ", sizeTxt)
-    + (isUnknownVal(s.mirror) ? "" : specRow("鏡", s.mirror))
     + (s.shoot === true ? specRow("撮影", "可（公式に明記）") : "");
   var detailSpec = (isUnknownVal(s.floor) ? "" : specRow("床", s.floor))
     + (isUnknownVal(s.shoes) ? "" : specRow("ヒール", s.shoes))
@@ -2221,12 +2228,12 @@ function cardHTML(s, rooms){
     +   memo
     +   '<dl class="spec">' + mainSpec + '</dl>'
     +   elevatorNote
-    +   unknownLine
     +   '<details class="card-details"><summary>詳しく見る（床・ヒール・予約・キャンセル・料金内訳）</summary>'
     +     '<div class="detail-body">'
     +       '<p class="feature">'+esc(s.feature)+'</p>'
     +       (detailSpec ? '<dl class="spec">'+detailSpec+'</dl>' : "")
     +       '<p class="price-breakdown">'+priceBreakdown+'</p>'
+    +       unknownDetail
     +     '</div></details>'
     +   '<button type="button" class="cand-btn" data-cand-names="'+roomNamesEnc+'" aria-pressed="'+candPressed+'">'
     +     (candPressed === "true" ? "✓ 候補に選んだ（タップで外す）" : "＋ 候補に選ぶ（みんなに送る用）") + '</button>'
