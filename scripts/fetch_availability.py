@@ -72,6 +72,7 @@ BUZZ_MAP = {
     "BUZZ新宿コンシェルジュ 1スタジオ": ["shinjuku4", "1スタジオ"],
     "BUZZ新宿ハウス 1Fスタジオ": ["shinjuku2", "1Fスタジオ"],
     "BUZZ新宿ハウス 2Fスタジオ": ["shinjuku2", "2Fスタジオ"],
+    "BUZZ大久保 1st": ["okubo", "1st"],
     "BUZZ東新宿 1st": ["shinjuku5", "1st"],
     "BUZZ東新宿 2st": ["shinjuku5", "2st"],
     "BUZZ高田馬場 1スタジオ": ["takadanobaba", "1スタジオ"],
