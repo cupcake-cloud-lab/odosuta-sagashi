@@ -137,7 +137,7 @@ input[type="date"],.time-select{min-height:42px;max-width:100%}
 .chip{border:2px solid var(--line);background:var(--surface);color:var(--ink);
   border-radius:999px;padding:5px 13px;font-weight:900;font-size:13px;min-height:38px}
 .chip[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
-.panel .note{font-size:12px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+.panel .note,.notes-panel .note{font-size:12px;color:var(--muted);line-height:1.6;margin:8px 0 0}
 details.adv{margin-top:8px;border-top:2px dashed var(--line);padding-top:8px}
 details.adv>summary,details.note-details>summary{cursor:pointer;font-weight:900;font-size:13px;
   color:var(--pink-deep);list-style:none;display:inline-flex;align-items:center;gap:6px;
@@ -165,11 +165,21 @@ details.note-details .note{margin-top:4px}
 .time-range{display:flex;align-items:center;gap:7px}
 .time-range select{flex:1 1 0;min-width:0;text-align:center}
 .time-range .tilde{font-weight:900;color:var(--muted)}
+input[type="date"]{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.wrap,.panel,.search-main{min-width:0}
+@media(max-width:719px){
+  input[type="date"]{-webkit-appearance:none;appearance:none}
+  .search-main .people-field,.search-main .date-field{flex:1 1 100%}
+}
 .results-head{background:var(--surface);border:2px solid var(--line);border-radius:18px;
   box-shadow:var(--shadow);padding:10px;margin:12px 0 10px}
 .results-head .summary{margin:0}
 .applied-cond{display:block;margin-top:3px;line-height:1.65}
 .availability-note{margin:7px 0 0;font-size:12px;font-weight:700;color:var(--muted);line-height:1.6}
+.review-guide{margin:8px 0 0;font-size:12px;font-weight:700;color:var(--muted);line-height:1.65}
+.notes-panel{background:var(--surface);border:2px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow);padding:10px;margin:0 0 10px}
+.notes-panel .note:first-child{margin-top:0}
 .results-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;margin-top:9px}
 .results-tools select{min-width:0;width:100%;min-height:44px}
 .results-tools .chip,.change-cond{min-height:44px}
@@ -180,7 +190,8 @@ details.note-details .note{margin-top:4px}
   padding:7px 10px;font-size:12.5px;font-weight:900;line-height:1.65;overflow-wrap:anywhere}
 .back-cond-wrap{text-align:center;margin-top:12px}
 .back-cond-wrap .change-cond{min-width:min(100%,280px)}
-.share-box{margin-top:10px;border-top:2px dashed var(--line);padding-top:10px;scroll-margin-top:10px}
+.share-box{margin-top:14px;background:var(--surface);border:2px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow);padding:12px 10px;scroll-margin-top:10px}
 .share-head{display:flex;align-items:center;gap:8px}
 .share-head h2{margin:0;font-size:14.5px;font-weight:900}
 .share-head h2 .heart{color:var(--pink)}
@@ -230,10 +241,10 @@ details.note-details .note{margin-top:4px}
   min-height:50px;border:2px solid #fff;border-radius:999px;background:var(--pink-deep);color:#fff;
   box-shadow:0 8px 24px rgba(160,10,70,.28);padding:10px 18px;font-weight:900;font-size:13.5px;white-space:nowrap}
 .share-fab[hidden]{display:none}
-body.share-fab-visible .wrap{padding-bottom:132px}
+body.share-fab-visible .wrap{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 
 /* contact dock (クチコミ・お問い合わせ) */
-.wrap{padding-bottom:80px}
+.wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 .contact-dock{position:fixed;z-index:40;right:10px;
   bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   display:flex;flex-direction:column;align-items:flex-end;gap:8px;
@@ -490,14 +501,6 @@ footer{margin-top:28px;font-size:12px;color:var(--muted);line-height:1.8;text-al
       </div>
     </div>
     </details>
-    <p class="note">料金は公式料金表で計算しています。空き状況はBUZZ・ノアスタジオ・studio worcleのみ、1日2回更新の情報を表示しています（その他のスタジオは公式サイトで確認してください）。</p>
-    <details class="note-details">
-      <summary>くわしい説明</summary>
-      <p class="note">料金は設定した日時・曜日区分に合わせて公式料金表で計算しています。料金「要確認」の部屋は、予算上限を指定すると表示されません。空き状況はBUZZ・ノアスタジオ・studio worcleのみ表示していますが、変わることがあるので、予約前に公式サイトで空きと料金を最終確認してください。</p>
-      <p class="note">数字をタップして直接入力もできます（1〜50人）</p>
-      <p class="note">先生がまとめて払う場合は「割り勘しない」で合計表示になります</p>
-      <p class="note">料金は、設定した利用日（平日／土日祝）と開始〜終了時刻に合わせ、各スタジオ公式サイトの料金表（2026年12月13日確認）で計算しています。複数の時間帯区分にまたがる場合は時間ごとに按分して合計します。30分単位／1時間単位・最低利用時間・深夜パックがあるスタジオは、その区分で計算します（深夜パックの時間帯を含む場合は、短時間でも深夜パック料金がかかります）。営業時間外など公式の時間帯区分の外を含む場合は「料金は目安・要確認」と表示します。料金が公式で確認できない部屋と定期制の部屋は、料金「要確認」として並び替えでは後ろに表示します。検索結果では、同じ店舗で広さ・料金・設備などの表示条件が同じ部屋を1枚にまとめ、部屋名をすべて載せます。並び替えを適用したうえで上位30件を先に表示し、「もっと見る」で30件ずつ追加表示します。広さの目安は1人あたり3〜5㎡を「ちょうどいい」、それ未満を「狭め」、それより広い場合を「広め」としています。広さは、公式サイトが全体の広さと実際に踊れるスペースを分けて案内している部屋では、全体ではなく踊れるスペースの広さで計算しています（例：Aivic池袋東口1号店は全体31㎡・踊れる広さ23㎡のため、23㎡で計算）。おすすめ順は「ちょうどいい以上」の広さの部屋を先に、料金が安い順に並べます。</p>
-    </details>
     <button type="button" class="jump-btn" id="jump-results">結果を見る（<span id="jump-count">369</span>室）↓</button>
   </div>
 
@@ -517,28 +520,42 @@ footer{margin-top:28px;font-size:12px;color:var(--muted);line-height:1.8;text-al
       <button type="button" class="chip" id="fav-only" aria-pressed="false">♥ のみ</button>
       <button type="button" class="change-cond" data-change-cond>条件を変える ↑</button>
     </div>
-    <div class="share-box" id="share-box" aria-label="候補をみんなに送る">
-      <div class="share-head">
-        <h2><span class="heart">♥</span> お気に入り＆候補をみんなに送る</h2>
-        <span class="share-count" id="share-count">候補 最大3件</span>
-      </div>
-      <p class="share-help" id="share-help"></p>
-      <div class="share-list" id="share-list"></div>
-      <div class="share-actions" id="share-actions" hidden>
-        <button type="button" class="copy-share" id="copy-share">LINEに貼れる文章をコピー</button>
-        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
-        <details class="share-preview" id="share-preview">
-          <summary>コピーする文章を見る</summary>
-          <textarea class="share-text" id="share-text" readonly aria-label="LINEに貼れる候補の文章"></textarea>
-        </details>
-      </div>
-    </div>
+
+    <p class="review-guide">クチコミは各カードの中に表示されます。投稿・お問い合わせは右下の💬ボタンからどうぞ。</p>
+  </div>
+
+  <div class="notes-panel" aria-label="料金と空き状況の説明">
+    <p class="note">料金は公式料金表で計算しています。空き状況はBUZZ・ノアスタジオ・studio worcleのみ、1日2回更新の情報を表示しています（その他のスタジオは公式サイトで確認してください）。</p>
+    <details class="note-details">
+      <summary>くわしい説明</summary>
+      <p class="note">料金は設定した日時・曜日区分に合わせて公式料金表で計算しています。料金「要確認」の部屋は、予算上限を指定すると表示されません。空き状況はBUZZ・ノアスタジオ・studio worcleのみ表示していますが、変わることがあるので、予約前に公式サイトで空きと料金を最終確認してください。</p>
+      <p class="note">数字をタップして直接入力もできます（1〜50人）</p>
+      <p class="note">先生がまとめて払う場合は「割り勘しない」で合計表示になります</p>
+      <p class="note">料金は、設定した利用日（平日／土日祝）と開始〜終了時刻に合わせ、各スタジオ公式サイトの料金表（2026年12月13日確認）で計算しています。複数の時間帯区分にまたがる場合は時間ごとに按分して合計します。30分単位／1時間単位・最低利用時間・深夜パックがあるスタジオは、その区分で計算します（深夜パックの時間帯を含む場合は、短時間でも深夜パック料金がかかります）。営業時間外など公式の時間帯区分の外を含む場合は「料金は目安・要確認」と表示します。料金が公式で確認できない部屋と定期制の部屋は、料金「要確認」として並び替えでは後ろに表示します。検索結果では、同じ店舗で広さ・料金・設備などの表示条件が同じ部屋を1枚にまとめ、部屋名をすべて載せます。並び替えを適用したうえで上位30件を先に表示し、「もっと見る」で30件ずつ追加表示します。広さの目安は1人あたり3〜5㎡を「ちょうどいい」、それ未満を「狭め」、それより広い場合を「広め」としています。広さは、公式サイトが全体の広さと実際に踊れるスペースを分けて案内している部屋では、全体ではなく踊れるスペースの広さで計算しています（例：Aivic池袋東口1号店は全体31㎡・踊れる広さ23㎡のため、23㎡で計算）。おすすめ順は「ちょうどいい以上」の広さの部屋を先に、料金が安い順に並べます。</p>
+    </details>
   </div>
 
   <main class="grid" id="results"></main>
   <div class="more-wrap" id="more-wrap" hidden>
     <button type="button" class="more-btn" id="more-btn">もっと見る</button>
     <span class="more-count" id="more-count"></span>
+  </div>
+
+  <div class="share-box" id="share-box" aria-label="候補をみんなに送る">
+    <div class="share-head">
+      <h2><span class="heart">♥</span> お気に入り＆候補をみんなに送る</h2>
+      <span class="share-count" id="share-count">候補 最大3件</span>
+    </div>
+    <p class="share-help" id="share-help"></p>
+    <div class="share-list" id="share-list"></div>
+    <div class="share-actions" id="share-actions" hidden>
+      <button type="button" class="copy-share" id="copy-share">LINEに貼れる文章をコピー</button>
+      <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      <details class="share-preview" id="share-preview">
+        <summary>コピーする文章を見る</summary>
+        <textarea class="share-text" id="share-text" readonly aria-label="LINEに貼れる候補の文章"></textarea>
+      </details>
+    </div>
   </div>
 
   <div class="back-cond-wrap"><button type="button" class="change-cond" data-change-cond>条件を変える ↑</button></div>
@@ -2023,6 +2040,7 @@ function appliedCondLabel(){
 var shareFavoriteCount = 0;
 var shareCandidateCount = 0;
 var shareBoxVisible = false;
+var searchPanelVisible = true;
 function accessText(s){
   if (s.access) return s.access;
   return (s.walk === null || s.walk === undefined)
@@ -2125,7 +2143,7 @@ function syncCardButtons(){
 }
 function syncShareFab(){
   var fab = document.getElementById("share-fab");
-  var show = (shareFavoriteCount + shareCandidateCount) > 0 && !shareBoxVisible;
+  var show = (shareFavoriteCount + shareCandidateCount) > 0 && !shareBoxVisible && !searchPanelVisible;
   fab.hidden = !show;
   document.body.classList.toggle("share-fab-visible", show);
 }
@@ -2231,6 +2249,10 @@ if (window.IntersectionObserver){
     shareBoxVisible = entries[0].isIntersecting;
     syncShareFab();
   }, {threshold:.08}).observe(document.getElementById("share-box"));
+  new IntersectionObserver(function(entries){
+    searchPanelVisible = entries[0].isIntersecting;
+    syncShareFab();
+  }, {threshold:.08}).observe(document.getElementById("search-panel"));
 }
 /* 空き状況（BUZZ・ノア・studio worcleのみ、availability.json を1日2回更新） */
 var AVAIL = null;
