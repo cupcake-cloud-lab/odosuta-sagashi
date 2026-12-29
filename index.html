@@ -1150,16 +1150,16 @@ addStore(Object.assign({}, BUZZ_NEW, {namePrefix:"BUZZ大久保", area:"新宿",
     mirror:UNKNOWN, floor:UNKNOWN, shoot:null, shoes:UNKNOWN, contact:UNKNOWN, cancel:UNKNOWN,
     url:"https://www.shinjukustudio.jp/floor.html",
     feature:"午前9〜12時／午後12〜18時／夜18〜24時の1時間単位料金で、最低2時間から利用できます。"}, [
-   {room:"4A", size:52.4, rate:mr([2400,3000,3300],[2700,3300,3300])},
-   {room:"5A", size:52.4, rate:mr([2400,3000,3300],[2700,3300,3300])},
-   {room:"4B", size:115.1, rate:mr([2900,3300,3900],[3300,3900,3900])},
-   {room:"5B", size:35.1, rate:mr([2000,2100,2200],[2200,2200,2200])},
-   {room:"5C", size:28.1, rate:mr([1600,1800,2200],[1800,2200,2200])},
-   {room:"5D", size:7.2, rate:mr([1100,1100,1200],[1200,1200,1200])},
-   {room:"6A", size:59.0, rate:mr([2400,3000,3300],[2700,3300,3300])},
-   {room:"6B", size:27.5, rate:mr([1900,2100,2200],[2200,2200,2200])},
-   {room:"6C", size:20.3, rate:mr([1500,1500,1600],[1600,1600,1600])},
-   {room:"6D", size:11.2, rate:mr([1100,1100,1300],[1300,1300,1300])}
+   {room:"4A", size:52.4, floor:"床シート", rate:mr([2400,3000,3300],[2700,3300,3300])},
+   {room:"5A", size:52.4, floor:"フローリング", rate:mr([2400,3000,3300],[2700,3300,3300])},
+   {room:"4B", size:115.1, floor:"床シート", rate:mr([2900,3300,3900],[3300,3900,3900])},
+   {room:"5B", size:35.1, floor:"フローリング", rate:mr([2000,2100,2200],[2200,2200,2200])},
+   {room:"5C", size:28.1, floor:"フローリング", rate:mr([1600,1800,2200],[1800,2200,2200])},
+   {room:"5D", size:7.2, floor:"フローリング", rate:mr([1100,1100,1200],[1200,1200,1200])},
+   {room:"6A", size:59.0, floor:"フローリング", rate:mr([2400,3000,3300],[2700,3300,3300])},
+   {room:"6B", size:27.5, floor:"フローリング", rate:mr([1900,2100,2200],[2200,2200,2200])},
+   {room:"6C", size:20.3, floor:"フローリング", rate:mr([1500,1500,1600],[1600,1600,1600])},
+   {room:"6D", size:11.2, floor:"フローリング", rate:mr([1100,1100,1300],[1300,1300,1300])}
   ]);
 })();
 (function(){
@@ -1192,7 +1192,7 @@ addStore(Object.assign({}, BUZZ_NEW, {namePrefix:"BUZZ大久保", area:"新宿",
 (function(){
   var o = {nightWin:[[0,360]], note:"平日・土日祝の区分なし。深夜24〜6時は深夜パック料金"};
   addStore({namePrefix:"studio worcle新宿御苑", area:"新宿", station:"新宿御苑前駅", walk:5,
-    mirror:"前面ミラー", floor:UNKNOWN, shoot:null, shoes:UNKNOWN, contact:UNKNOWN, cancel:UNKNOWN,
+    mirror:"前面ミラー", floor:"リノリウム", shoot:null, shoes:UNKNOWN, contact:UNKNOWN, cancel:UNKNOWN,
     url:"https://www.studioworcle.com/gyoen/",
     feature:"9〜24時は30分単位料金で、平日・土日祝の区分はありません。深夜24〜6時は深夜パックです。"}, [
    {room:"101", size:30, sizeLabel:"約30㎡", rate:r30([540,1440],[1100],null,4300,o)},
