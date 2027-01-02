@@ -553,13 +553,23 @@ def fetch_worcle(dates):
 def main():
     today = datetime.now(JST).date()
     dates = [today + timedelta(days=i) for i in range(DAYS)]
-    prev_rooms = {}
+    prev_payload = {}
     if os.path.exists(OUT):
         try:
             with open(OUT, encoding="utf-8") as f:
-                prev_rooms = (json.load(f) or {}).get("rooms") or {}
+                prev_payload = json.load(f) or {}
         except Exception:
-            prev_rooms = {}
+            prev_payload = {}
+    prev_rooms = prev_payload.get("rooms") or {}
+    prev_brands = prev_payload.get("brands") or {}
+    now_iso = datetime.now(JST).isoformat(timespec="seconds")
+
+    def last_success(brand, status):
+        # ok / partial の回は今回が最終成功。failed の回は前回の最終成功を引き継ぐ
+        # （ブランド単位の鮮度を監視側で判定できるようにするための記録）
+        if status in ("ok", "partial"):
+            return now_iso
+        return (prev_brands.get(brand) or {}).get("lastSuccessAt") or prev_payload.get("updatedAt") or now_iso
 
     rooms = {}
     brands = {}
@@ -577,11 +587,11 @@ def main():
             for name, (shop, _room) in BUZZ_MAP.items():
                 if shop in buzz_failed and name in prev_rooms:
                     rooms[name] = prev_rooms[name]
-        brands["buzz"] = {"status": buzz_status, "rooms": len([k for k in rooms if k.startswith('BUZZ')])}
+        brands["buzz"] = {"status": buzz_status, "rooms": len([k for k in rooms if k.startswith('BUZZ')]), "lastSuccessAt": last_success("buzz", buzz_status)}
     except BrandAbort as e:
         print(f"BUZZ aborted: {e}", file=sys.stderr)
         n = keep_prev("BUZZ")
-        brands["buzz"] = {"status": "failed", "rooms": n}
+        brands["buzz"] = {"status": "failed", "rooms": n, "lastSuccessAt": last_success("buzz", "failed")}
 
     try:
         noah_data, noah_status, noah_failed = fetch_noah(dates)
@@ -591,11 +601,11 @@ def main():
             for name in NOAH_MAP.values():
                 if name not in got and name in prev_rooms:
                     rooms[name] = prev_rooms[name]
-        brands["noah"] = {"status": noah_status, "rooms": len([k for k in rooms if k.startswith('ノア')])}
+        brands["noah"] = {"status": noah_status, "rooms": len([k for k in rooms if k.startswith('ノア')]), "lastSuccessAt": last_success("noah", noah_status)}
     except BrandAbort as e:
         print(f"NOAH aborted: {e}", file=sys.stderr)
         n = keep_prev("ノアスタジオ")
-        brands["noah"] = {"status": "failed", "rooms": n}
+        brands["noah"] = {"status": "failed", "rooms": n, "lastSuccessAt": last_success("noah", "failed")}
 
     try:
         worcle_data, worcle_status, worcle_failed = fetch_worcle(dates)
@@ -607,14 +617,14 @@ def main():
                     full = f"{prefix} {rn}"
                     if full not in worcle_data and full in prev_rooms:
                         rooms[full] = prev_rooms[full]
-        brands["worcle"] = {"status": worcle_status, "rooms": len([k for k in rooms if k.startswith("studio worcle")])}
+        brands["worcle"] = {"status": worcle_status, "rooms": len([k for k in rooms if k.startswith("studio worcle")]), "lastSuccessAt": last_success("worcle", worcle_status)}
     except BrandAbort as e:
         print(f"WORCLE aborted: {e}", file=sys.stderr)
         n = keep_prev("studio worcle")
-        brands["worcle"] = {"status": "failed", "rooms": n}
+        brands["worcle"] = {"status": "failed", "rooms": n, "lastSuccessAt": last_success("worcle", "failed")}
 
     payload = {
-        "updatedAt": datetime.now(JST).isoformat(timespec="seconds"),
+        "updatedAt": now_iso,
         "rangeStart": dstr(dates[0]),
         "rangeEnd": dstr(dates[-1]),
         "brands": brands,
